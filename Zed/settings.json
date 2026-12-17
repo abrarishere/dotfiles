@@ -1,0 +1,292 @@
+{
+  // ==========================================
+  // THEME & TYPOGRAPHY
+  // ==========================================
+  "theme": "Catppuccin Mocha",
+  "icon_theme": "Material Icon Theme",
+
+  "ui_font_family": "Segoe UI",
+  "ui_font_size": 14,
+  "ui_font_weight": 400,
+
+  "buffer_font_family": "JetBrainsMono Nerd Font",
+  "buffer_font_size": 14,
+  "buffer_font_weight": 400,
+  "buffer_line_height": "comfortable",
+
+  // ==========================================
+  // EDITOR BEHAVIOR & VIM
+  // ==========================================
+  "vim_mode": true,
+  "base_keymap": "VSCode",
+
+  "vim": {
+    "use_system_clipboard": "always",
+    "use_smartcase_find": true,
+  },
+
+  "use_smartcase_search": true,
+
+  "search": {
+    "case_sensitive": false,
+  },
+
+  "relative_line_numbers": "enabled",
+  "line_indicator_format": "short",
+
+  "cursor_blink": true,
+  "cursor_shape": null,
+  "soft_wrap": "editor_width",
+
+  // ==========================================
+  // GENERAL EDITING & AUTOSAVE
+  // ==========================================
+  "tab_size": 2,
+  "hard_tabs": false,
+
+  "autosave": "on_focus_change",
+  "format_on_save": "on",
+
+  "remove_trailing_whitespace_on_save": true,
+  "ensure_final_newline_on_save": true,
+
+  "vertical_scroll_margin": 10,
+  "horizontal_scroll_margin": 8,
+
+  "show_whitespaces": "selection",
+
+  // ==========================================
+  // LANGUAGE-SPECIFIC SETTINGS
+  // ==========================================
+  "languages": {
+    "Python": {
+      "tab_size": 4,
+      "hard_tabs": false,
+      "format_on_save": "on",
+
+      "formatter": {
+        "language_server": {
+          "name": "ruff",
+        },
+      },
+
+      "code_actions_on_format": {
+        "source.organizeImports.ruff": true,
+      },
+    },
+
+    "JavaScript": {
+      "tab_size": 2,
+      "format_on_save": "on",
+      "prettier": {
+        "allowed": true,
+      },
+    },
+
+    "TypeScript": {
+      "tab_size": 2,
+      "format_on_save": "on",
+      "prettier": {
+        "allowed": true,
+      },
+    },
+
+    "TSX": {
+      "tab_size": 2,
+      "format_on_save": "on",
+      "prettier": {
+        "allowed": true,
+      },
+    },
+
+    "CSS": {
+      "tab_size": 2,
+      "format_on_save": "on",
+      "prettier": {
+        "allowed": true,
+      },
+    },
+
+    "HTML": {
+      "tab_size": 2,
+      "format_on_save": "on",
+    },
+
+    "JSON": {
+      "tab_size": 2,
+      "format_on_save": "on",
+      "prettier": {
+        "allowed": true,
+      },
+    },
+
+    "Markdown": {
+      "tab_size": 2,
+      "format_on_save": "on",
+      "prettier": {
+        "allowed": true,
+      },
+    },
+  },
+
+  // ==========================================
+  // EDITOR APPEARANCE
+  // ==========================================
+  "current_line_highlight": "line",
+
+  "gutter": {
+    "line_numbers": true,
+    "folds": true,
+  },
+
+  "scrollbar": {
+    "show": "auto",
+    "cursors": true,
+    "git_diff": true,
+    "search_results": true,
+    "selected_text": true,
+    "selected_symbol": true,
+    "diagnostics": "all",
+  },
+
+  // ==========================================
+  // TAB BAR & TABS
+  // ==========================================
+  "tab_bar": {
+    "show": true,
+    "show_nav_history_buttons": false,
+    "show_tab_bar_buttons": false,
+  },
+
+  "tabs": {
+    "close_position": "right",
+    "file_icons": true,
+    "git_status": true,
+    "activate_on_close": "neighbour",
+    "show_close_button": "hover",
+    "show_diagnostics": "all",
+  },
+
+  // ==========================================
+  // TOOLBAR & TITLE BAR
+  // ==========================================
+  "toolbar": {
+    "breadcrumbs": false,
+    "quick_actions": false,
+  },
+
+  "title_bar": {
+    "show_branch_status_icon": true,
+    "show_branch_name": true,
+    "show_project_items": true,
+    "show_onboarding_banner": false,
+    "show_menus": false,
+  },
+
+  // ==========================================
+  // PROJECT PANEL
+  // ==========================================
+  "project_panel": {
+    "button": true,
+    "dock": "left",
+    "default_width": 300,
+
+    "file_icons": true,
+    "folder_indicator": "icon",
+    "git_status": true,
+
+    "indent_size": 20,
+    "indent_guides": {
+      "show": "always",
+    },
+
+    "sort_mode": "directories_first",
+    "hide_root": false,
+    "hide_hidden": false,
+
+    "auto_reveal_entries": true,
+    "auto_fold_dirs": false,
+
+    "bold_folder_labels": true,
+    "sticky_scroll": true,
+    "show_diagnostics": "all",
+  },
+
+  // ==========================================
+  // GIT PANEL
+  // ==========================================
+  "git_panel": {
+    "button": true,
+    "dock": "left",
+    "default_width": 360,
+    "status_style": "icon",
+    "group_by": "status",
+  },
+
+  // ==========================================
+  // OUTLINE PANEL
+  // ==========================================
+  "outline_panel": {
+    "button": true,
+    "dock": "right",
+    "default_width": 260,
+  },
+
+  // ==========================================
+  // TERMINAL
+  // ==========================================
+  "terminal": {
+    "default_height": 240,
+  },
+
+  // ==========================================
+  // WORKSPACE & PANE APPEARANCE
+  // ==========================================
+  "active_pane_modifiers": {
+    "border_size": 1,
+    "inactive_opacity": 0.96,
+  },
+
+  "bottom_dock_layout": "contained",
+
+  // ==========================================
+  // LANGUAGE SERVER & SIGNATURE HELP
+  // ==========================================
+  "global_lsp_settings": {
+    "button": true,
+  },
+
+  "auto_signature_help": true,
+  "show_signature_help_after_edits": true,
+
+  // ==========================================
+  // THEME OVERRIDES
+  // ==========================================
+  "experimental.theme_overrides": {
+    "background.appearance": "transparent",
+
+    "background": "#1e1e2ecc",
+    "editor.background": "#1e1e2e00",
+    "editor.gutter.background": "#1e1e2e00",
+
+    "toolbar.background": "#1e1e2e00",
+    "title_bar.background": "#181825b3",
+
+    "tab_bar.background": "#18182599",
+    "tab.inactive_background": "#18182500",
+    "tab.active_background": "#1e1e2ecc",
+
+    "panel.background": "#181825b3",
+    "status_bar.background": "#181825cc",
+    "terminal.background": "#1e1e2e00",
+
+    "elevated_surface.background": "#181825d9",
+    "surface.background": "#181825b3",
+
+    "element.hover": "#31324480",
+    "element.selected": "#45475acc",
+
+    "ghost_element.hover": "#31324480",
+    "ghost_element.selected": "#45475acc",
+  },
+}

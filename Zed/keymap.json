@@ -1,0 +1,177 @@
+[
+  // ==========================================
+  // WORKSPACE-WIDE (WORKS IN INSERT, NORMAL, TERMINAL, DOCKS)
+  // ==========================================
+  {
+    "context": "Workspace",
+    "bindings": {
+      "ctrl-t": "terminal_panel::Toggle",
+    },
+  },
+
+  // ==========================================
+  // VIM MODE: INSERT
+  // ==========================================
+  {
+    "context": "vim_mode == insert",
+    "bindings": {
+      "j k": "vim::NormalBefore",
+    },
+  },
+
+  // ==========================================
+  // VIM MODE: NORMAL
+  // ==========================================
+  {
+    "context": "vim_mode == normal && !menu",
+    "bindings": {
+      "shift-y": ["workspace::SendKeystrokes", "y $"],
+      "shift-j": ["workspace::SendKeystrokes", "m z shift-j ` z"],
+      "ctrl-d": [
+        "action::Sequence",
+        ["vim::ScrollDown", "editor::ScrollCursorCenter"],
+      ],
+      "ctrl-u": [
+        "action::Sequence",
+        ["vim::ScrollUp", "editor::ScrollCursorCenter"],
+      ],
+    },
+  },
+
+  // ==========================================
+  // VIM MODE: VISUAL
+  // ==========================================
+  {
+    "context": "vim_mode == visual && !menu",
+    "bindings": {
+      "space p": ["workspace::SendKeystrokes", "\" _ d shift-p"],
+      "space d": ["workspace::SendKeystrokes", "\" _ d"],
+      "space m p": "editor::FormatSelections",
+    },
+  },
+
+  // ==========================================
+  // GENERAL VIM CONTROLS (NORMAL & VISUAL)
+  // ==========================================
+  {
+    "context": "VimControl && !menu",
+    "bindings": {
+      // Search centering
+      "n": [
+        "action::Sequence",
+        ["search::SelectNextMatch", "editor::ScrollCursorCenter"],
+      ],
+      "shift-n": [
+        "action::Sequence",
+        ["search::SelectPreviousMatch", "editor::ScrollCursorCenter"],
+      ],
+
+      // Pane navigation
+      "ctrl-h": "workspace::ActivatePaneLeft",
+      "ctrl-l": "workspace::ActivatePaneRight",
+      "ctrl-k": "workspace::ActivatePaneUp",
+      "ctrl-j": "workspace::ActivatePaneDown",
+
+      // LSP, Formatting & Diagnostics
+      "space m f": "editor::Format",
+      "space r n": "editor::Rename",
+      "space c a": "editor::ToggleCodeActions",
+      "space c l": "editor::FindAllReferences",
+      "space d": "editor::Hover",
+      "space x x": "diagnostics::Deploy",
+      "space shift-d": "diagnostics::DeployCurrentFile",
+      "space r s": "editor::RestartLanguageServer",
+
+      // Finders & Search
+      "space f f": "file_finder::Toggle",
+      "space f s": "text_finder::Toggle",
+      "space f c": [
+        "action::Sequence",
+        ["editor::SelectLargerSyntaxNode", "pane::DeploySearch"],
+      ],
+      "space f shift-t": "command_palette::Toggle",
+
+      // Project Panel
+      "space e e": "workspace::ToggleLeftDock",
+      "space e f": "pane::RevealInProjectPanel", // Reveals AND focuses automatically
+      "space e c": "project_panel::CollapseAllEntries",
+
+      // Splits & Tabs
+      "space s v": "pane::SplitRight",
+      "space s h": "pane::SplitDown",
+      "space s e": "workspace::ResetPaneSizes",
+      "space s x": "pane::CloseAllItems",
+      "space t o": "workspace::NewFile",
+      "space t x": "pane::CloseActiveItem",
+      "space t n": "pane::ActivateNextItem",
+      "space t p": "pane::ActivatePreviousItem",
+      "space t f": "pane::SplitRight",
+      "space z": "workspace::ToggleEditorZoom",
+
+      // Markdown, Git & Notifications
+      "space m p": "markdown::OpenPreviewToTheSide",
+      "space g g": "git_panel::Toggle",
+      "space n c": "workspace::ClearAllNotifications",
+    },
+  },
+
+  // ==========================================
+  // DOCKS & TERMINAL PANE NAVIGATION
+  // ==========================================
+  {
+    "context": "Dock",
+    "bindings": {
+      "ctrl-h": "workspace::ActivatePaneLeft",
+      "ctrl-l": "workspace::ActivatePaneRight",
+      "ctrl-k": "workspace::ActivatePaneUp",
+      "ctrl-j": "workspace::ActivatePaneDown",
+    },
+  },
+  {
+    "context": "Terminal",
+    "bindings": {
+      "ctrl-h": "workspace::ActivatePaneLeft",
+      "ctrl-l": "workspace::ActivatePaneRight",
+      "ctrl-k": "workspace::ActivatePaneUp",
+      "ctrl-j": "workspace::ActivatePaneDown",
+      // "ctrl-t" handled globally in Workspace above
+    },
+  },
+
+  // ==========================================
+  // PROJECT PANEL (OIL-STYLE NAVIGATION)
+  // ==========================================
+  {
+    "context": "ProjectPanel && not_editing",
+    "bindings": {
+      "space e e": "workspace::ToggleLeftDock",
+      "space e f": "workspace::ToggleLeftDock",
+      "space e c": "project_panel::CollapseAllEntries",
+      "h": "project_panel::CollapseSelectedEntry",
+      "l": "project_panel::ExpandSelectedEntry",
+      "ctrl-k": "project_panel::OpenPermanent",
+      "q": "workspace::ToggleLeftDock",
+      "escape": "workspace::ToggleLeftDock",
+      "g x": "project_panel::RevealInFileManager",
+      "a": "project_panel::NewFile",
+      "shift-a": "project_panel::NewDirectory",
+      "r": "project_panel::Rename",
+      "d": "project_panel::Trash",
+      "x": "project_panel::Cut",
+      "y": "project_panel::Copy",
+      "p": "project_panel::Paste",
+    },
+  },
+
+  // ==========================================
+  // PICKER & MENU NAVIGATION
+  // ==========================================
+  {
+    "context": "Picker || menu",
+    "bindings": {
+      "ctrl-j": "menu::SelectNext",
+      "ctrl-k": "menu::SelectPrevious",
+      "ctrl-h": "menu::Cancel",
+    },
+  },
+]
