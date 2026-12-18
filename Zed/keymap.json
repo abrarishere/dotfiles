@@ -1,11 +1,56 @@
 [
   // ==========================================
-  // WORKSPACE-WIDE (WORKS IN INSERT, NORMAL, TERMINAL, DOCKS)
+  // DISABLE DEFAULT SPACE+F BINDINGS
   // ==========================================
   {
-    "context": "Workspace",
+    "context": "VimControl && !menu",
     "bindings": {
+      "space f": null,
+    },
+  },
+  {
+    "context": "(vim_mode == helix_normal || vim_mode == helix_select) && !menu",
+    "bindings": {
+      "space f": null,
+    },
+  },
+  {
+    "context": "!Editor && !Terminal",
+    "bindings": {
+      "space f": null,
+      "space f f": "file_finder::Toggle",
+      "space f s": "text_finder::Toggle",
+      "space f shift-t": "command_palette::Toggle",
+    },
+  },
+
+  // ==========================================
+  // WORKSPACE-WIDE SHORTCUTS
+  // WORK EVEN WITHOUT AN OPEN FILE
+  // ==========================================
+  {
+    "context": "Workspace && !menu",
+    "bindings": {
+      // Terminal
       "ctrl-t": "terminal_panel::Toggle",
+
+      // Finders
+      "space f f": "file_finder::Toggle",
+      "space f s": "text_finder::Toggle",
+      "space f shift-t": "command_palette::Toggle",
+
+      // Project Panel
+      "space e e": "workspace::ToggleLeftDock",
+      "space e c": "project_panel::CollapseAllEntries",
+
+      // Git
+      "space g g": "git_panel::Toggle",
+
+      // New File
+      "space t o": "workspace::NewFile",
+
+      // Notifications
+      "space n c": "workspace::ClearAllNotifications",
     },
   },
 
@@ -51,7 +96,8 @@
   },
 
   // ==========================================
-  // GENERAL VIM CONTROLS (NORMAL & VISUAL)
+  // GENERAL VIM CONTROLS
+  // NORMAL & VISUAL
   // ==========================================
   {
     "context": "VimControl && !menu",
@@ -89,29 +135,23 @@
         "action::Sequence",
         ["editor::SelectLargerSyntaxNode", "pane::DeploySearch"],
       ],
-      "space f shift-t": "command_palette::Toggle",
 
       // Project Panel
-      "space e e": "workspace::ToggleLeftDock",
-      "space e f": "pane::RevealInProjectPanel", // Reveals AND focuses automatically
-      "space e c": "project_panel::CollapseAllEntries",
+      "space e f": "pane::RevealInProjectPanel",
 
       // Splits & Tabs
       "space s v": "pane::SplitRight",
       "space s h": "pane::SplitDown",
       "space s e": "workspace::ResetPaneSizes",
       "space s x": "pane::CloseAllItems",
-      "space t o": "workspace::NewFile",
       "space t x": "pane::CloseActiveItem",
       "space t n": "pane::ActivateNextItem",
       "space t p": "pane::ActivatePreviousItem",
       "space t f": "pane::SplitRight",
       "space z": "workspace::ToggleEditorZoom",
 
-      // Markdown, Git & Notifications
+      // Markdown
       "space m p": "markdown::OpenPreviewToTheSide",
-      "space g g": "git_panel::Toggle",
-      "space n c": "workspace::ClearAllNotifications",
     },
   },
 
@@ -134,7 +174,6 @@
       "ctrl-l": "workspace::ActivatePaneRight",
       "ctrl-k": "workspace::ActivatePaneUp",
       "ctrl-j": "workspace::ActivatePaneDown",
-      // "ctrl-t" handled globally in Workspace above
     },
   },
 
