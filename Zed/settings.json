@@ -2,7 +2,12 @@
   // ==========================================
   // THEME & TYPOGRAPHY
   // ==========================================
-  "theme": "Catppuccin Mocha",
+  "telemetry": {
+    "diagnostics": false,
+    "metrics": false,
+    "anthropic_retention": false,
+  },
+  "theme": "Ayu Dark",
   "icon_theme": "Material Icon Theme",
 
   "ui_font_family": "Segoe UI",
@@ -21,6 +26,7 @@
   "base_keymap": "VSCode",
 
   "vim": {
+    "toggle_relative_line_numbers": false,
     "use_system_clipboard": "always",
     "use_smartcase_find": true,
   },
@@ -171,6 +177,8 @@
   // TOOLBAR & TITLE BAR
   // ==========================================
   "toolbar": {
+    "code_actions": true,
+    "selections_menu": true,
     "breadcrumbs": false,
     "quick_actions": false,
   },
@@ -262,31 +270,36 @@
   // ==========================================
   // THEME OVERRIDES
   // ==========================================
-  "experimental.theme_overrides": {
-    "background.appearance": "transparent",
+  //   "experimental.theme_overrides": {
+  //     "background.appearance": "transparent",
+  //
+  //     "background": "#1e1e2ecc",
+  //     "editor.background": "#1e1e2e00",
+  //     "editor.gutter.background": "#1e1e2e00",
+  //
+  //     "toolbar.background": "#1e1e2e00",
+  //     "title_bar.background": "#181825b3",
+  //
+  //     "tab_bar.background": "#18182599",
+  //     "tab.inactive_background": "#18182500",
+  //     "tab.active_background": "#1e1e2ecc",
+  //
+  //     "panel.background": "#181825b3",
+  //     "status_bar.background": "#181825cc",
+  //     "terminal.background": "#1e1e2e00",
+  //
+  //     "elevated_surface.background": "#181825d9",
+  //     "surface.background": "#181825b3",
+  //
+  //     "element.hover": "#31324480",
+  //     "element.selected": "#45475acc",
+  //
+  //     "ghost_element.hover": "#31324480",
+  //     "ghost_element.selected": "#45475acc",
+  //   },
 
-    "background": "#1e1e2ecc",
-    "editor.background": "#1e1e2e00",
-    "editor.gutter.background": "#1e1e2e00",
-
-    "toolbar.background": "#1e1e2e00",
-    "title_bar.background": "#181825b3",
-
-    "tab_bar.background": "#18182599",
-    "tab.inactive_background": "#18182500",
-    "tab.active_background": "#1e1e2ecc",
-
-    "panel.background": "#181825b3",
-    "status_bar.background": "#181825cc",
-    "terminal.background": "#1e1e2e00",
-
-    "elevated_surface.background": "#181825d9",
-    "surface.background": "#181825b3",
-
-    "element.hover": "#31324480",
-    "element.selected": "#45475acc",
-
-    "ghost_element.hover": "#31324480",
-    "ghost_element.selected": "#45475acc",
+  "feature_flags": {
+    "notebooks": "on",
+    "tabular-data-preview": "on",
   },
 }
