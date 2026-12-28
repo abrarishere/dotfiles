@@ -1,5 +1,4 @@
 [
-  // Disable default Space+F bindings
   {
     "context": "VimControl && !menu",
     "bindings": {
@@ -21,13 +20,10 @@
       "space f shift-t": "command_palette::Toggle",
     },
   },
-
-  // Workspace shortcuts
   {
     "context": "Workspace && !menu",
     "use_key_equivalents": true,
     "bindings": {
-      "ctrl-t": "terminal_panel::Toggle",
       "space f f": "file_finder::Toggle",
       "space f s": "text_finder::Toggle",
       "space e e": "project_panel::ToggleFocus",
@@ -37,16 +33,12 @@
       "space n c": "workspace::ClearAllNotifications",
     },
   },
-
-  // Vim insert mode
   {
     "context": "vim_mode == insert",
     "bindings": {
       "j k": "vim::NormalBefore",
     },
   },
-
-  // Vim normal mode
   {
     "context": "vim_mode == normal && !menu",
     "bindings": {
@@ -62,8 +54,6 @@
       ],
     },
   },
-
-  // Vim visual mode
   {
     "context": "vim_mode == visual && !menu",
     "bindings": {
@@ -72,8 +62,6 @@
       "space m p": "editor::FormatSelections",
     },
   },
-
-  // General Vim controls
   {
     "context": "VimControl && !menu",
     "bindings": {
@@ -85,12 +73,10 @@
         "action::Sequence",
         ["search::SelectPreviousMatch", "editor::ScrollCursorCenter"],
       ],
-
       "ctrl-h": "workspace::ActivatePaneLeft",
       "ctrl-l": "workspace::ActivatePaneRight",
       "ctrl-k": "workspace::ActivatePaneUp",
       "ctrl-j": "workspace::ActivatePaneDown",
-
       "space m f": "editor::Format",
       "space r n": "editor::Rename",
       "space c a": "editor::ToggleCodeActions",
@@ -99,16 +85,13 @@
       "space x x": "diagnostics::Deploy",
       "space shift-d": "diagnostics::DeployCurrentFile",
       "space r s": "editor::RestartLanguageServer",
-
       "space f f": "file_finder::Toggle",
       "space f s": "text_finder::Toggle",
       "space f c": [
         "action::Sequence",
         ["editor::SelectLargerSyntaxNode", "pane::DeploySearch"],
       ],
-
       "space e f": "pane::RevealInProjectPanel",
-
       "space s v": "pane::SplitRight",
       "space s h": "pane::SplitDown",
       "space s e": "workspace::ResetPaneSizes",
@@ -118,12 +101,9 @@
       "space t p": "pane::ActivatePreviousItem",
       "space t f": "pane::SplitRight",
       "space z": "workspace::ToggleEditorZoom",
-
       "space m p": "markdown::OpenPreviewToTheSide",
     },
   },
-
-  // Dock navigation
   {
     "context": "Dock",
     "bindings": {
@@ -142,22 +122,17 @@
       "ctrl-j": "workspace::ActivatePaneDown",
     },
   },
-
-  // Explorer navigation
   {
     "context": "ProjectPanel && not_editing",
     "bindings": {
       "space g g": "git_panel::ToggleFocus",
       "space e f": "pane::RevealInProjectPanel",
       "space e c": "project_panel::CollapseAllEntries",
-
       "h": "project_panel::CollapseSelectedEntry",
       "l": "project_panel::ExpandSelectedEntry",
       "ctrl-k": "project_panel::OpenPermanent",
-
       "q": "workspace::ToggleLeftDock",
       "escape": "workspace::ToggleLeftDock",
-
       "g x": "project_panel::RevealInFileManager",
       "a": "project_panel::NewFile",
       "shift-a": "project_panel::NewDirectory",
@@ -168,30 +143,23 @@
       "p": "project_panel::Paste",
     },
   },
-
-  // Git panel - general focus
   {
     "context": "GitPanel",
     "use_key_equivalents": true,
     "bindings": {
       "space e e": "project_panel::ToggleFocus",
-
       "1": "git_panel::ActivateChangesTab",
       "2": "git_panel::ActivateHistoryTab",
-
       "a": "git::StageAll",
       "shift-a": "git::UnstageAll",
       "c": "git::Commit",
       "f": "git::Fetch",
       "p": "git::Pull",
       "shift-p": "git::Push",
-
       "q": "git_panel::Toggle",
       "escape": "git_panel::Toggle",
     },
   },
-
-  // Git changes and history lists
   {
     "context": "GitPanel && (ChangesList || HistoryList) && !GitBranchSelector && !GitRepositorySelector",
     "use_key_equivalents": true,
@@ -199,8 +167,6 @@
       "space e e": "project_panel::ToggleFocus",
     },
   },
-
-  // Git changes list navigation
   {
     "context": "GitPanel && ChangesList && !GitBranchSelector && !GitRepositorySelector",
     "use_key_equivalents": true,
@@ -209,15 +175,11 @@
       "k": "git_panel::PreviousEntry",
       "h": "git_panel::CollapseSelectedEntry",
       "l": "git_panel::ExpandSelectedEntry",
-
       "space": "git::ToggleStaged",
-
       "tab": "git_panel::FocusEditor",
       "shift-tab": "git_panel::FocusEditor",
     },
   },
-
-  // Git history navigation
   {
     "context": "GitPanel && HistoryList && !GitBranchSelector && !GitRepositorySelector",
     "use_key_equivalents": true,
@@ -226,8 +188,6 @@
       "k": "menu::SelectPrevious",
     },
   },
-
-  // Git commit editor
   {
     "context": "CommitEditor > Editor",
     "use_key_equivalents": true,
@@ -235,8 +195,26 @@
       "space e e": "project_panel::ToggleFocus",
     },
   },
-
-  // Picker and menu navigation
+  {
+    "context": "FileFinder || (FileFinder > Picker > Editor) || (FileFinder > Picker > menu)",
+    "use_key_equivalents": true,
+    "bindings": {
+      "ctrl-j": "menu::SelectNext",
+      "ctrl-k": "menu::SelectPrevious",
+      "ctrl-h": null,
+      "ctrl-l": null,
+    },
+  },
+  {
+    "context": "TextFinder || (TextFinder > Picker > Editor) || (TextFinder > Picker > menu)",
+    "use_key_equivalents": true,
+    "bindings": {
+      "ctrl-j": "menu::SelectNext",
+      "ctrl-k": "menu::SelectPrevious",
+      "ctrl-h": null,
+      "ctrl-l": null,
+    },
+  },
   {
     "context": "Picker || menu",
     "bindings": {
